@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalChat — чат локальной сети</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">L</div><div><h1>LocalChat</h1><p>свои рядом</p></div></div>
+      <div class="profile">
+        <div class="avatar" id="myAvatar">?</div>
+        <div class="profile-text"><strong id="myName">Гость</strong><span><i class="dot"></i> Вы в сети</span></div>
+        <button class="edit-btn" id="changeName" title="Изменить имя">✎</button>
+      </div>
+      <div class="section-title">ОБЩЕНИЕ</div>
+      <div class="room active"><span class="hash">#</span><span>Общий чат</span><span class="room-badge">●</span></div>
+      <div class="section-title members-title">УЧАСТНИКИ <span id="userCount">0</span></div>
+      <div id="userList" class="user-list"><p class="muted">Загружаем...</p></div>
+      <div class="sidebar-footer"><span class="connection-dot"></span> Локальная сеть <span class="version">v1.0</span></div>
+    </aside>
+
+    <section class="chat">
+      <header class="chat-header">
+        <div class="room-symbol">#</div>
+        <div><h2>Общий чат</h2><p>Сообщения видны всем участникам сети</p></div>
+        <div class="header-status"><span class="dot"></span> Подключено</div>
+      </header>
+
+      <div class="welcome">
+        <div class="welcome-icon">✦</div>
+        <h2>Добро пожаловать в LocalChat!</h2>
+        <p>Напишите первое сообщение и начните общение.</p>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <div id="emptyState" class="empty-state">Здесь пока тихо. Будьте первым, кто напишет! 👋</div>
+      </div>
+
+      <form id="messageForm" class="composer">
+        <div class="composer-inner">
+          <textarea id="messageInput" maxlength="2000" rows="1" placeholder="Напишите сообщение..." autocomplete="off"></textarea>
+          <button type="submit" class="send-btn" aria-label="Отправить сообщение">➤</button>
+        </div>
+        <div class="composer-hint"><span>Enter — отправить · Shift + Enter — новая строка</span><span id="charCount">0 / 2000</span></div>
+      </form>
+    </section>
+  </main>
+
+  <div id="nameModal" class="modal-backdrop">
+    <form id="nameForm" class="name-modal">
+      <div class="modal-logo">L</div>
+      <h2>Как вас называть?</h2>
+      <p>Имя будет отображаться рядом с вашими сообщениями.</p>
+      <input id="nameInput" maxlength="24" placeholder="Например, Алекс" autocomplete="nickname" required>
+      <button type="submit">Войти в чат <span>→</span></button>
+      <small>Все участники должны быть подключены к одной локальной сети.</small>
+    </form>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
